@@ -9652,6 +9652,57 @@
             "type": "glb_model",
             "sample_url": "#/samples/characters/clone_01?plan=glb&loadout=ar12_hp14t&clip=rifle_reload_empty"
           }
+        },
+        {
+          "revision_id": "illustration_studio_001",
+          "display_name": "리안 · 원화 기반 전시용 3D",
+          "status": "draft",
+          "verification": "passed",
+          "verification_scope": "Chromium 모델 표시와 카메라 조작, 원화 열람, 독립 폴더 실행",
+          "art_direction_status": "awaiting_user_review",
+          "recipe_key": "866ee6e5fab0dda2f9babc8db720eb626cd0dda6cf44d29c31421d62884e3a8a",
+          "artifacts": [
+            {
+              "path": "game/lian-3d/lian.glb",
+              "sha256": "6a8f79b952ed1869d4d7962abfc15bc29b4a0d76d0dfd255cf6c5d5e3712bb0e"
+            },
+            {
+              "path": "game/lian-3d/source/build_model.py",
+              "sha256": "392657dc5c64976ebd01145a5544950e63b350acb757f1efe2a5d46e3e91dcf9"
+            },
+            {
+              "path": "game/lian-3d/source/face_texture.py",
+              "sha256": "df6f34afce6ceb7ac08d10d9a318669ad10576a1767aee7a904968b52cf3acb8"
+            },
+            {
+              "path": "art/characters/clone_01/motion/glb_model_001/source/version04.glb",
+              "sha256": "bf73c4cdfff98d96df80440e8ba5811d990a3a202f5935f3158966cb694477e5"
+            },
+            {
+              "path": "game/lian-3d/images/shadow.png",
+              "sha256": "cb48b64c8cb045f6db23a810d7d474bf6b3507ac8899faee2a104d3afb495e57"
+            }
+          ],
+          "dependencies": [
+            {
+              "kind": "character",
+              "entity_id": "clone_01",
+              "revision_id": "reference_003_3d"
+            },
+            {
+              "kind": "character",
+              "entity_id": "clone_01",
+              "revision_id": "turnaround_001"
+            }
+          ],
+          "production": {
+            "build_seconds": 2.34,
+            "paid_api_calls": 0
+          },
+          "preview": {
+            "type": "glb_model",
+            "studio_url": "./lian-3d/index.html"
+          }
         }
       ],
       "capabilities": [

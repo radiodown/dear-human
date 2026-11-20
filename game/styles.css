@@ -52,6 +52,8 @@ main{margin-left:218px;padding:0 40px;max-width:1800px}.page-top{height:73px;bor
 .preview-group{display:flex;align-items:flex-start;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
 .preview-mode .preview-group-label{flex:0 0 52px;margin:10px 0 0;color:#74816e;font-size:10px;letter-spacing:0}
 .preview-group-buttons{display:flex;flex:1;flex-wrap:wrap;gap:6px;min-width:0}
+.preview-group-buttons .studio-link{align-self:center;padding:8px 12px;border:1px solid var(--line);border-radius:4px;color:#655436;font-size:12px;font-weight:650;text-decoration:none}
+.preview-group-buttons .studio-link:hover{text-decoration:underline}
 .preview-group-buttons button{padding:9px 12px;line-height:1.4}
 .preview-group-buttons button span{margin-left:5px;font-size:8px;letter-spacing:.3px;color:#8b704d}
 .preview-group-buttons button[aria-pressed=true] span{color:#dfb79b}

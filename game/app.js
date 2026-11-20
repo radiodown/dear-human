@@ -390,6 +390,10 @@ function showRoute() {
     const entry = app.entry;
     const rigAvailable = entry.capabilities?.some(value => ['webgl_rig', 'rig_mount'].includes(value));
     const conceptOnly = entry.capabilities?.includes('concept_image') && !rigAvailable;
+    const studio = entry.revisions.find(revision => revision.preview?.studio_url);
+    const studioLink = $('illustration-3d');
+    studioLink.hidden = !studio;
+    if (studio) studioLink.href = studio.preview.studio_url;
     $('mode-rig').hidden = !rigAvailable;
     $('mode-plan-b').hidden = kind !== 'character' || id !== 'clone_01';
     $('mode-rig-v2').hidden = kind !== 'character' || id !== 'clone_01';
@@ -405,7 +409,7 @@ function showRoute() {
     $('mode-weapon-3d').hidden = kind !== 'weapon';
     if (kind === 'weapon') weapon3d.configure(id);
     document.querySelectorAll('.preview-group').forEach(group => {
-      group.hidden = ![...group.querySelectorAll('button')].some(button => !button.hidden);
+      group.hidden = !group.querySelector('button:not([hidden]), a:not([hidden])');
     });
     const hasArt = entry.revisions.some((revision) => revision.preview?.image_path);
     $('workspace').hidden = !hasArt;

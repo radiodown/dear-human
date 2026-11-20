@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeece6">
+  <title>리안 · 캐릭터 아카이브 | Dear Human</title>
+  <link rel="icon" href="./images/insignia.webp">
+  <link rel="stylesheet" href="./studio.css">
+  <script type="module" src="./studio.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand"><img src="./images/insignia.webp" alt="" width="35" height="39"><span>Dear Human</span></div>
+      <span class="archive-name">캐릭터 아카이브</span>
+      <a class="download" href="./lian.glb" download="Lian.glb"><svg class="icon" aria-hidden="true"><use href="./icons.svg#download"/></svg><span>GLB 다운로드</span></a>
+    </div>
+  </header>
+  <main class="workspace">
+    <section class="viewer" aria-label="리안 3D 뷰어" id="viewer">
+      <div class="stage" id="stage">
+        <canvas id="model-canvas" tabindex="0" aria-label="리안 3D 모델. 드래그 또는 방향키로 회전하고 휠이나 더하기, 빼기 키로 확대하거나 축소합니다."></canvas>
+        <div class="stage-header">
+          <div class="stage-heading"><svg class="icon" aria-hidden="true"><use href="./icons.svg#cube"/></svg> 3D 모델</div>
+          <button class="icon-button stage-tool" id="fullscreen" type="button" aria-label="뷰어 전체 화면" title="전체 화면"><svg class="icon" aria-hidden="true"><use href="./icons.svg#expand"/></svg></button>
+        </div>
+        <div class="stage-bottom">
+          <span class="orbit-hint"><svg class="icon" aria-hidden="true"><use href="./icons.svg#mouse"/></svg><span class="desktop-hint">드래그로 회전 · 휠로 확대</span><span class="touch-hint">한 손가락으로 회전 · 두 손가락으로 확대</span></span>
+          <div class="angle" aria-label="수평 회전 각도"><span class="dial" aria-hidden="true"><i id="needle"></i></span><output id="angle-value">12°</output></div>
+        </div>
+        <div class="stage-status" id="status" role="status"><p>리안 모델을 불러오는 중…</p><button type="button" id="retry" hidden>다시 불러오기</button></div>
+        <noscript><p class="no-script">3D 모델을 보려면 JavaScript를 켜 주세요.</p></noscript>
+      </div>
+      <div class="tools" aria-label="모델 조작">
+        <button type="button" class="spin tool-button" id="spin" aria-pressed="false" disabled><svg class="icon" aria-hidden="true"><use href="./icons.svg#rotate"/></svg><span>자동 회전</span></button>
+        <div class="zoom">
+          <button type="button" class="icon-button" id="zoom-out" aria-label="축소" title="축소" disabled><svg class="icon" aria-hidden="true"><use href="./icons.svg#minus"/></svg></button>
+          <output id="zoom-value" aria-label="확대율">100%</output>
+          <button type="button" class="icon-button" id="zoom-in" aria-label="확대" title="확대" disabled><svg class="icon" aria-hidden="true"><use href="./icons.svg#plus"/></svg></button>
+        </div>
+        <button type="button" class="reset tool-button" id="reset" disabled><svg class="icon" aria-hidden="true"><use href="./icons.svg#reset"/></svg><span>시점 초기화</span></button>
+      </div>
+    </section>
+    <aside class="dossier" aria-labelledby="character-name">
+      <div class="identity">
+        <div class="serial"><span></span>CL-VS-13-047</div>
+        <h1 id="character-name" lang="en">Lian<span lang="ko">리안</span></h1>
+        <p class="bio">공식 기록에는 047번. 베스퍼에 새로 배속된 그녀를 가까운 이들은 리안이라 부른다.</p>
+        <dl class="specs">
+          <div><dt>분류</dt><dd>강화 클론</dd></div>
+          <div><dt>소속</dt><dd>특수작전 소대</dd></div>
+        </dl>
+      </div>
+      <section class="panel-section">
+        <h2><svg class="icon" aria-hidden="true"><use href="./icons.svg#camera"/></svg>카메라</h2>
+        <div class="presets" role="group" aria-label="카메라 시점">
+          <button type="button" data-view="three-quarter" aria-pressed="true" disabled>사선</button>
+          <button type="button" data-view="front" aria-pressed="false" disabled>정면</button>
+          <button type="button" data-view="side" aria-pressed="false" disabled>측면</button>
+          <button type="button" data-view="back" aria-pressed="false" disabled>후면</button>
+        </div>
+        <div class="framing" role="group" aria-label="카메라 구도">
+          <button type="button" data-frame="full" aria-pressed="true" disabled>전신</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-frame="portrait" aria-pressed="false" disabled>상반신</button>
+        </div>
+      </section>
+      <section class="panel-section references">
+        <div class="section-line"><h2><svg class="icon" aria-hidden="true"><use href="./icons.svg#image"/></svg>참고 일러스트</h2>
+          <button class="text-button" type="button" data-art="appearance">전체 보기 <svg class="icon" aria-hidden="true"><use href="./icons.svg#arrow"/></svg></button></div>
+        <div class="thumbs">
+          <button type="button" data-art="appearance"><span class="thumb original"><img src="./images/appearance.webp" alt=""></span><span>채택 원화</span></button>
+          <button type="button" data-art="right"><span class="thumb profile"><img src="./images/right.webp" alt=""></span><span>측면</span></button>
+          <button type="button" data-art="back"><span class="thumb rear"><img src="./images/back.webp" alt=""></span><span>후면</span></button>
+        </div>
+      </section>
+    </aside>
+  </main>
+  <dialog id="gallery" aria-labelledby="gallery-heading">
+    <div class="gallery-bar"><h2 id="gallery-heading">리안 <span>/</span> 참고 일러스트</h2><button class="icon-button" type="button" id="gallery-close" aria-label="원화 닫기"><svg class="icon" aria-hidden="true"><use href="./icons.svg#close"/></svg></button></div>
+    <div class="lightbox"><img id="gallery-image" alt="리안의 채택 외형 원화"></div>
+    <div class="gallery-tabs" role="group" aria-label="일러스트 선택">
+      <button type="button" data-sheet="appearance">채택 원화</button><button type="button" data-sheet="front">정면</button><button type="button" data-sheet="left">좌측면</button><button type="button" data-sheet="back">후면</button><button type="button" data-sheet="right">우측면</button>
+    </div>
+  </dialog>
+</body>
+</html>
